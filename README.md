@@ -28,11 +28,17 @@ Run tests with `bun test packages/opencode-plugin`.
 - Discovers configured OpenAI-compatible providers at startup.
 - Missing metadata uses placeholders, not provider facts: text input and output, tools disabled, an 8,192-token context and at most 1,024 output tokens.
 
-## Documentation
+## Architecture
 
-- **[Architecture](docs/architecture.md)**
-- **[Development](docs/development.md)**
-- **[Deployment](docs/deployment.md)**
+The server plugin discovers models for configured OpenAI-compatible providers and registers their reported capabilities with OpenCode. Missing metadata uses conservative placeholders.
+
+## Development
+
+Install Bun and just, then run `just check` to test discovery with mocked providers.
+
+## Deployment
+
+Configure the GitHub package as shown in Quick Start. Discovery uses OpenCode's configured providers and credentials.
 
 ## License
 
